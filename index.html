@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ANATYcom 2.0 – Beta</title>
+  <style>body { margin: 0; background: #242933; }</style>
+</head>
+<body>
+<!--
+  Alles zwischen WORDPRESS START und WORDPRESS END wird in WordPress in ein
+  einziges Elementor-HTML-Widget kopiert (Anleitung: docs/WORDPRESS.md).
+  Alle Stile hängen an .anc-beta, damit sie das Astra-Theme nicht beeinflussen.
+-->
+<!-- WORDPRESS START -->
+<style>
+  .anc-beta {
+    --bg: #242933; --surface: #393E48; --line: rgba(255,255,255,.12);
+    --text: #FFFFFF; --muted: rgba(255,255,255,.68); --accent: #0053C1; --accent-hover: #1767d4;
+    background: var(--bg); color: var(--text); min-height: 100vh;
+    font-family: "Open Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 17px; line-height: 1.6; -webkit-font-smoothing: antialiased;
+  }
+  .anc-beta *, .anc-beta *::before, .anc-beta *::after { box-sizing: border-box; }
+  .anc-beta a { color: inherit; }
+  .anc-wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+  .anc-head { display: flex; align-items: center; justify-content: space-between; height: 72px; }
+  .anc-head img { height: 36px; width: auto; display: block; }
+  .anc-head a.anc-link { font-size: 15px; text-decoration: none; color: var(--muted); padding: 12px 0; }
+  .anc-head a.anc-link:hover { color: var(--text); }
+
+  .anc-hero { display: grid; gap: 40px; padding: 48px 0 64px; align-items: center; }
+  .anc-eyebrow { font-family: "IBM Plex Mono", ui-monospace, Consolas, monospace; font-size: 13px;
+    color: var(--muted); margin: 0 0 16px; display: flex; align-items: center; gap: 8px; }
+  .anc-eyebrow::before { content: ""; width: 6px; height: 6px; background: #3ccf7a; }
+  .anc-beta h1 { font-size: 36px; line-height: 1.15; font-weight: 700; margin: 0 0 20px; letter-spacing: -.01em; color: var(--text); }
+  .anc-lead { font-size: 18px; color: var(--muted); margin: 0 0 32px; max-width: 34em; }
+  .anc-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+  .anc-btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 6px;
+    font-weight: 600; font-size: 16px; text-decoration: none; transition: background-color .15s; }
+  .anc-btn-primary { background: var(--accent); color: #fff !important; }
+  .anc-btn-primary:hover { background: var(--accent-hover); }
+  .anc-btn-ghost { border: 1px solid var(--line); color: var(--text); }
+  .anc-btn-ghost:hover { background: var(--surface); }
+  .anc-shot { display: none; }
+  .anc-shot img { width: 100%; max-width: 300px; height: auto; display: block; margin-left: auto; border-radius: 8px; }
+
+  .anc-section { border-top: 1px solid var(--line); padding: 56px 0; }
+  .anc-beta h2 { font-size: 26px; line-height: 1.25; font-weight: 700; margin: 0 0 8px; color: var(--text); }
+  .anc-sub { color: var(--muted); margin: 0 0 32px; }
+  .anc-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+  .anc-list li { display: grid; grid-template-columns: 40px 1fr; gap: 4px 16px; padding: 20px 0; border-bottom: 1px solid var(--line); }
+  .anc-num { font-family: "IBM Plex Mono", ui-monospace, Consolas, monospace; font-size: 14px; color: var(--muted); padding-top: 3px; }
+  .anc-list h3 { font-size: 19px; font-weight: 600; margin: 0; color: var(--text); }
+  .anc-list p { grid-column: 2; margin: 0; color: var(--muted); }
+
+  .anc-beta-grid { display: grid; gap: 32px; }
+  .anc-points { margin: 0; padding: 0; list-style: none; }
+  .anc-points li { padding: 10px 0; border-bottom: 1px solid var(--line); color: var(--muted); }
+  .anc-points li strong { color: var(--text); font-weight: 600; }
+  .anc-note { font-size: 15px; color: var(--muted); margin: 16px 0 0; }
+
+  .anc-foot { border-top: 1px solid var(--line); padding: 24px 0 32px; font-size: 14px; color: var(--muted);
+    display: flex; flex-wrap: wrap; gap: 8px 20px; }
+  .anc-foot a { text-decoration: none; color: var(--muted); }
+  .anc-foot a:hover { color: var(--text); }
+
+  @media (min-width: 768px) {
+    .anc-wrap { padding: 0 32px; }
+    .anc-beta h1 { font-size: 52px; }
+    .anc-beta h2 { font-size: 32px; }
+    .anc-list li { grid-template-columns: 56px 220px 1fr; align-items: baseline; }
+    .anc-list p { grid-column: 3; }
+  }
+  @media (min-width: 1024px) {
+    .anc-hero { grid-template-columns: 2fr 1fr; padding: 72px 0 96px; }
+    .anc-shot { display: block; }
+    .anc-beta-grid { grid-template-columns: 1fr 1fr; gap: 64px; }
+  }
+</style>
+
+<div class="anc-beta">
+  <div class="anc-wrap">
+    <header class="anc-head">
+      <img src="https://www.anatycom.com/wp-content/uploads/2025/07/ANATYcom-Logo-250x90.png" alt="ANATYcom" width="250" height="90">
+      <a class="anc-link" href="#beta">Join the beta</a>
+    </header>
+
+    <section class="anc-hero">
+      <div>
+        <p class="anc-eyebrow">ANATYcom 2.0 · in active development</p>
+        <h1>We're rebuilding ANATYcom.<br>Big things are coming.</h1>
+        <p class="anc-lead">Our next-generation intercom is getting its biggest update yet. While we build it, we're running an open beta – and we'd love to have your production on board.</p>
+        <div class="anc-actions">
+          <a class="anc-btn anc-btn-primary" href="mailto:contact@anaty.de?subject=ANATYcom%202.0%20Beta">Join the beta</a>
+          <a class="anc-btn anc-btn-ghost" href="#features">What's new</a>
+        </div>
+      </div>
+      <div class="anc-shot">
+        <img src="https://www.anatycom.com/wp-content/uploads/2025/08/ANATYcom-UI-BSP1-1.png" alt="ANATYcom client interface" width="375" height="629" loading="lazy">
+      </div>
+    </section>
+
+    <section class="anc-section" id="features">
+      <h2>What's coming in 2.0</h2>
+      <p class="anc-sub">Five features our beta testers can try first.</p>
+      <ul class="anc-list">
+        <li><span class="anc-num">01</span><h3>Mobile App</h3><p>ANATYcom on iOS and Android. Talk and listen from any phone or tablet – no panel needed.</p></li>
+        <li><span class="anc-num">02</span><h3>Live Video</h3><p>See what's happening, not just hear it: live video right next to your intercom audio.</p></li>
+        <li><span class="anc-num">03</span><h3>Multiview</h3><p>Keep several sources in view at once, directly in the ANATYcom client.</p></li>
+        <li><span class="anc-num">04</span><h3>AES67 Support</h3><p>Connect ANATYcom to AES67 audio networks and the broadcast gear that speaks it.</p></li>
+        <li><span class="anc-num">05</span><h3>ASIO Support</h3><p>Use your audio interface with ASIO drivers on Windows for the lowest possible latency.</p></li>
+      </ul>
+    </section>
+
+    <section class="anc-section" id="beta">
+      <div class="anc-beta-grid">
+        <div>
+          <h2>Join the open beta</h2>
+          <p class="anc-sub">From bedroom esports productions to TV studios – if communication matters on your shows, we want to hear from you.</p>
+          <a class="anc-btn anc-btn-primary" href="mailto:contact@anaty.de?subject=ANATYcom%202.0%20Beta">Apply via email</a>
+          <p class="anc-note">Write to <a href="mailto:contact@anaty.de?subject=ANATYcom%202.0%20Beta">contact@anaty.de</a> and tell us briefly about your production.</p>
+        </div>
+        <ul class="anc-points">
+          <li><strong>Early access</strong> to new features before anyone else</li>
+          <li><strong>A direct line</strong> to the developers behind ANATYcom</li>
+          <li><strong>Shape the product</strong> – your feedback goes straight into 2.0</li>
+          <li><strong>Made by broadcasters</strong> who use it on their own productions</li>
+        </ul>
+      </div>
+    </section>
+
+    <footer class="anc-foot">
+      <span>© 2026 ANATY GmbH</span>
+      <a href="https://www.anaty.de">anaty.de</a>
+      <a href="https://www.anatycom.com/imprint/">Imprint</a>
+      <a href="https://www.anatycom.com/privacy-policy/">Privacy Policy</a>
+    </footer>
+  </div>
+</div>
+<!-- WORDPRESS END -->
+</body>
+</html>
