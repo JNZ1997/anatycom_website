@@ -11,132 +11,189 @@
   Alles zwischen WORDPRESS START und WORDPRESS END wird in WordPress in ein
   einziges Elementor-HTML-Widget kopiert (Anleitung: docs/WORDPRESS.md).
   Alle Stile hängen an .anc-beta, damit sie das Astra-Theme nicht beeinflussen.
+  Bilder kommen aus der Mediathek von anatycom.com – dieselben wie auf der bisherigen Startseite.
 -->
 <!-- WORDPRESS START -->
 <style>
   .anc-beta {
-    --bg: #242933; --surface: #393E48; --line: rgba(255,255,255,.12);
-    --text: #FFFFFF; --muted: rgba(255,255,255,.68); --accent: #0053C1; --accent-hover: #1767d4;
-    background: var(--bg); color: var(--text); min-height: 100vh;
+    --dark: #242933; --navy: #213054; --navy-deep: #112752; --blue: #0053C1;
+    --text: #FFFFFF; --muted: rgba(255,255,255,.78);
+    background: var(--dark); color: var(--text); text-align: left;
     font-family: "Open Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
     font-size: 17px; line-height: 1.6; -webkit-font-smoothing: antialiased;
   }
   .anc-beta *, .anc-beta *::before, .anc-beta *::after { box-sizing: border-box; }
-  .anc-beta a { color: inherit; }
-  .anc-wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
-  .anc-head { display: flex; align-items: center; justify-content: space-between; height: 72px; }
-  .anc-head img { height: 36px; width: auto; display: block; }
-  .anc-head a.anc-link { font-size: 15px; text-decoration: none; color: var(--muted); padding: 12px 0; }
-  .anc-head a.anc-link:hover { color: var(--text); }
+  .anc-beta h1, .anc-beta h2, .anc-beta h3 { color: var(--text); margin: 0; font-family: inherit; }
+  .anc-beta p { margin: 0; }
+  .anc-wrap { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+  .anc-cover { background-size: cover; background-position: center; }
 
-  .anc-hero { display: grid; gap: 40px; padding: 48px 0 64px; align-items: center; }
-  .anc-eyebrow { font-family: "IBM Plex Mono", ui-monospace, Consolas, monospace; font-size: 13px;
-    color: var(--muted); margin: 0 0 16px; display: flex; align-items: center; gap: 8px; }
-  .anc-eyebrow::before { content: ""; width: 6px; height: 6px; background: #3ccf7a; }
-  .anc-beta h1 { font-size: 36px; line-height: 1.15; font-weight: 700; margin: 0 0 20px; letter-spacing: -.01em; color: var(--text); }
-  .anc-lead { font-size: 18px; color: var(--muted); margin: 0 0 32px; max-width: 34em; }
-  .anc-actions { display: flex; flex-wrap: wrap; gap: 12px; }
-  .anc-btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 6px;
-    font-weight: 600; font-size: 16px; text-decoration: none; transition: background-color .15s; }
-  .anc-btn-primary { background: var(--accent); color: #fff !important; }
-  .anc-btn-primary:hover { background: var(--accent-hover); }
-  .anc-btn-ghost { border: 1px solid var(--line); color: var(--text); }
-  .anc-btn-ghost:hover { background: var(--surface); }
+  /* Knöpfe wie auf der bisherigen Seite: rund, dunkelblau, gesperrte Großbuchstaben */
+  .anc-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 30px;
+    border-radius: 50px; background: var(--navy-deep); color: #fff !important; text-decoration: none;
+    font-size: 15px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase;
+    transition: background-color .15s, transform .15s; }
+  .anc-btn:hover { background: var(--blue); transform: translateY(-1px); }
+  .anc-btn-light { background: #fff; color: var(--navy-deep) !important; }
+  .anc-btn-light:hover { background: #e6edff; }
+
+  /* 1 · Kopfbereich mit Studiofoto */
+  .anc-hero { background-image: linear-gradient(180deg, rgba(17,39,82,.55), rgba(17,39,82,.85)),
+      url("https://www.anatycom.com/wp-content/uploads/2025/07/Background1-scaled.png"); }
+  .anc-hero .anc-wrap { display: grid; gap: 40px; align-items: center; padding-top: 48px; padding-bottom: 56px; }
+  .anc-logo { width: 100%; max-width: 420px; height: auto; display: block; margin-bottom: 28px; }
+  .anc-tag { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; letter-spacing: 2px;
+    text-transform: uppercase; color: var(--muted); margin-bottom: 14px !important; }
+  .anc-tag::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #3ccf7a;
+    box-shadow: 0 0 0 4px rgba(60,207,122,.25); }
+  .anc-hero h1 { font-size: 36px; line-height: 1.15; font-weight: 600; margin-bottom: 18px; }
+  .anc-hero .anc-lead { font-size: 19px; color: var(--muted); max-width: 32em; margin-bottom: 32px; }
+  .anc-actions { display: flex; flex-wrap: wrap; gap: 14px; }
   .anc-shot { display: none; }
-  .anc-shot img { width: 100%; max-width: 300px; height: auto; display: block; margin-left: auto; border-radius: 8px; }
+  .anc-shot img { display: block; width: 100%; max-width: 330px; height: auto; margin-left: auto;
+    border-radius: 12px; box-shadow: 0 24px 60px rgba(0,0,0,.45); }
 
-  .anc-section { border-top: 1px solid var(--line); padding: 56px 0; }
-  .anc-beta h2 { font-size: 26px; line-height: 1.25; font-weight: 700; margin: 0 0 8px; color: var(--text); }
-  .anc-sub { color: var(--muted); margin: 0 0 32px; }
-  .anc-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
-  .anc-list li { display: grid; grid-template-columns: 40px 1fr; gap: 4px 16px; padding: 20px 0; border-bottom: 1px solid var(--line); }
-  .anc-num { font-family: "IBM Plex Mono", ui-monospace, Consolas, monospace; font-size: 14px; color: var(--muted); padding-top: 3px; }
-  .anc-list h3 { font-size: 19px; font-weight: 600; margin: 0; color: var(--text); }
-  .anc-list p { grid-column: 2; margin: 0; color: var(--muted); }
+  /* 2 · Blaues Band */
+  .anc-band { background-color: var(--blue);
+    background-image: url("https://www.anatycom.com/wp-content/uploads/2025/09/ANATYcom_BG1-scaled.png");
+    text-align: center; padding: 64px 0 72px; }
+  .anc-beta h2 { font-size: 28px; line-height: 1.25; font-weight: 500; margin-bottom: 14px; }
+  .anc-band .anc-intro { color: var(--muted); max-width: 46em; margin: 0 auto 44px; }
 
-  .anc-beta-grid { display: grid; gap: 32px; }
-  .anc-points { margin: 0; padding: 0; list-style: none; }
-  .anc-points li { padding: 10px 0; border-bottom: 1px solid var(--line); color: var(--muted); }
-  .anc-points li strong { color: var(--text); font-weight: 600; }
-  .anc-note { font-size: 15px; color: var(--muted); margin: 16px 0 0; }
+  /* 3 · Karten mit den neuen Funktionen */
+  .anc-cards { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; }
+  .anc-card { flex: 1 1 100%; background: var(--blue); border: 1px solid rgba(255,255,255,.18); border-radius: 30px;
+    padding: 34px 26px 36px; text-align: center; box-shadow: 0 14px 40px rgba(10,20,50,.35);
+    transition: transform .15s; }
+  .anc-card:hover { transform: translateY(-4px); }
+  .anc-card svg { width: 64px; height: 64px; display: block; margin: 0 auto 18px; }
+  .anc-card h3 { font-size: 21px; font-weight: 600; margin-bottom: 10px; }
+  .anc-card p { color: var(--muted); font-size: 16px; }
+  .anc-soon { display: block; margin-top: 18px; font-size: 13px; font-weight: 600; letter-spacing: 2px;
+    text-transform: uppercase; color: rgba(255,255,255,.6); }
 
-  .anc-foot { border-top: 1px solid var(--line); padding: 24px 0 32px; font-size: 14px; color: var(--muted);
-    display: flex; flex-wrap: wrap; gap: 8px 20px; }
-  .anc-foot a { text-decoration: none; color: var(--muted); }
-  .anc-foot a:hover { color: var(--text); }
+  /* 4 · Beta-Aufruf auf dunkelblauem Grund */
+  .anc-join { background-color: var(--navy);
+    background-image: url("https://www.anatycom.com/wp-content/uploads/2025/09/ANATYcom_BG3-scaled.png");
+    padding: 72px 0; }
+  .anc-join .anc-wrap { display: grid; gap: 40px; align-items: center; }
+  .anc-join-art img { display: block; width: 100%; max-width: 420px; height: auto; margin: 0 auto; }
+  .anc-join h2 { font-size: 34px; }
+  .anc-join .anc-intro { color: var(--muted); margin-bottom: 24px; }
+  .anc-checks { list-style: none; margin: 0 0 32px; padding: 0; }
+  .anc-checks li { display: flex; gap: 14px; align-items: flex-start; padding: 7px 0; }
+  .anc-checks svg { flex: none; width: 26px; height: 26px; margin-top: 1px; }
+  .anc-mail { margin-top: 16px !important; font-size: 15px; color: var(--muted); }
+  .anc-mail a { color: #fff; }
 
-  @media (min-width: 768px) {
-    .anc-wrap { padding: 0 32px; }
-    .anc-beta h1 { font-size: 52px; }
-    .anc-beta h2 { font-size: 32px; }
-    .anc-list li { grid-template-columns: 56px 220px 1fr; align-items: baseline; }
-    .anc-list p { grid-column: 3; }
+  /* 5 · Fußzeile */
+  .anc-foot { padding: 28px 0 36px; font-size: 14px; color: rgba(255,255,255,.6); }
+  .anc-foot .anc-wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: center; }
+  .anc-foot a { color: rgba(255,255,255,.6); text-decoration: none; }
+  .anc-foot a:hover { color: #fff; }
+
+  @media (min-width: 640px) {
+    .anc-card { flex-basis: calc(50% - 10px); }
   }
   @media (min-width: 1024px) {
-    .anc-hero { grid-template-columns: 2fr 1fr; padding: 72px 0 96px; }
+    .anc-wrap { padding: 0 40px; }
+    .anc-hero .anc-wrap { grid-template-columns: 3fr 2fr; min-height: 640px; padding-top: 64px; padding-bottom: 64px; }
+    .anc-hero h1 { font-size: 54px; }
     .anc-shot { display: block; }
-    .anc-beta-grid { grid-template-columns: 1fr 1fr; gap: 64px; }
+    .anc-beta h2 { font-size: 36px; }
+    .anc-card { flex-basis: calc(33.333% - 14px); max-width: 360px; }
+    .anc-join .anc-wrap { grid-template-columns: 1fr 1fr; gap: 64px; }
+    .anc-join h2 { font-size: 46px; }
   }
 </style>
 
 <div class="anc-beta">
-  <div class="anc-wrap">
-    <header class="anc-head">
-      <img src="https://www.anatycom.com/wp-content/uploads/2025/07/ANATYcom-Logo-250x90.png" alt="ANATYcom" width="250" height="90">
-      <a class="anc-link" href="#beta">Join the beta</a>
-    </header>
-
-    <section class="anc-hero">
+  <section class="anc-hero anc-cover">
+    <div class="anc-wrap">
       <div>
-        <p class="anc-eyebrow">ANATYcom 2.0 · in active development</p>
+        <img class="anc-logo" src="https://www.anatycom.com/wp-content/uploads/2025/07/ANATYcom-Logo-1536x552.png" alt="ANATYcom" width="1536" height="552">
+        <p class="anc-tag">ANATYcom 2.0 · in active development</p>
         <h1>We're rebuilding ANATYcom.<br>Big things are coming.</h1>
-        <p class="anc-lead">Our next-generation intercom is getting its biggest update yet. While we build it, we're running an open beta – and we'd love to have your production on board.</p>
+        <p class="anc-lead">Our next-generation intercom is getting its biggest update yet. Join the open beta and be among the first to try it on your productions.</p>
         <div class="anc-actions">
-          <a class="anc-btn anc-btn-primary" href="mailto:contact@anaty.de?subject=ANATYcom%202.0%20Beta">Join the beta</a>
-          <a class="anc-btn anc-btn-ghost" href="#features">What's new</a>
+          <a class="anc-btn anc-btn-light" href="mailto:contact@anaty.de?subject=ANATYcom%202.0%20Beta">Join the beta</a>
+          <a class="anc-btn" href="#anc-features">What's new</a>
         </div>
       </div>
       <div class="anc-shot">
-        <img src="https://www.anatycom.com/wp-content/uploads/2025/08/ANATYcom-UI-BSP1-1.png" alt="ANATYcom client interface" width="375" height="629" loading="lazy">
+        <img src="https://www.anatycom.com/wp-content/uploads/2025/08/ANATYcom-UI-BSP1-1.png" alt="ANATYcom client interface" width="375" height="629">
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section class="anc-section" id="features">
-      <h2>What's coming in 2.0</h2>
-      <p class="anc-sub">Five features our beta testers can try first.</p>
-      <ul class="anc-list">
-        <li><span class="anc-num">01</span><h3>Mobile App</h3><p>ANATYcom on iOS and Android. Talk and listen from any phone or tablet – no panel needed.</p></li>
-        <li><span class="anc-num">02</span><h3>Live Video</h3><p>See what's happening, not just hear it: live video right next to your intercom audio.</p></li>
-        <li><span class="anc-num">03</span><h3>Multiview</h3><p>Keep several sources in view at once, directly in the ANATYcom client.</p></li>
-        <li><span class="anc-num">04</span><h3>AES67 Support</h3><p>Connect ANATYcom to AES67 audio networks and the broadcast gear that speaks it.</p></li>
-        <li><span class="anc-num">05</span><h3>ASIO Support</h3><p>Use your audio interface with ASIO drivers on Windows for the lowest possible latency.</p></li>
-      </ul>
-    </section>
+  <section class="anc-band anc-cover" id="anc-features">
+    <div class="anc-wrap">
+      <h2>On every broadcast, for every team – and soon on every device.</h2>
+      <p class="anc-intro">We're currently putting all our energy into ANATYcom 2.0, so the current version won't receive further updates for now. Here's what our beta testers get to try first:</p>
+      <div class="anc-cards">
+        <article class="anc-card">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6.5" y="2" width="11" height="20" rx="2.2"/><path d="M10.5 18.5h3"/></svg>
+          <h3>Mobile App</h3>
+          <p>ANATYcom on iOS and Android. Talk and listen from any phone or tablet – no expensive panels needed.</p>
+          <span class="anc-soon">Beta</span>
+        </article>
+        <article class="anc-card">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="13.5" height="12" rx="2"/><path d="M15.5 10.5 22 7v10l-6.5-3.5z"/></svg>
+          <h3>Live Video</h3>
+          <p>See what's happening, not just hear it: live video right next to your intercom audio.</p>
+          <span class="anc-soon">Beta</span>
+        </article>
+        <article class="anc-card">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3.5" width="9" height="7.5" rx="1.2"/><rect x="13" y="3.5" width="9" height="7.5" rx="1.2"/><rect x="2" y="13" width="9" height="7.5" rx="1.2"/><rect x="13" y="13" width="9" height="7.5" rx="1.2"/></svg>
+          <h3>Multiview</h3>
+          <p>Keep several sources in view at once, directly in the ANATYcom client.</p>
+          <span class="anc-soon">Beta</span>
+        </article>
+        <article class="anc-card">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="4.5" r="2.5"/><circle cx="4.5" cy="19" r="2.5"/><circle cx="19.5" cy="19" r="2.5"/><circle cx="12" cy="13" r="1.6" fill="#fff"/><path d="M12 7v4.4M10.7 14 6.4 17.4M13.3 14l4.3 3.4"/></svg>
+          <h3>AES67 Support</h3>
+          <p>Connect ANATYcom to AES67 audio networks and the broadcast gear that speaks it.</p>
+          <span class="anc-soon">Beta</span>
+        </article>
+        <article class="anc-card">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h3l2.2-6 3.4 12 3.2-9 2.2 6 1.6-3H22"/></svg>
+          <h3>ASIO Support</h3>
+          <p>Use your audio interface with ASIO drivers on Windows for the lowest possible latency.</p>
+          <span class="anc-soon">Beta</span>
+        </article>
+      </div>
+    </div>
+  </section>
 
-    <section class="anc-section" id="beta">
-      <div class="anc-beta-grid">
-        <div>
-          <h2>Join the open beta</h2>
-          <p class="anc-sub">From bedroom esports productions to TV studios – if communication matters on your shows, we want to hear from you.</p>
-          <a class="anc-btn anc-btn-primary" href="mailto:contact@anaty.de?subject=ANATYcom%202.0%20Beta">Apply via email</a>
-          <p class="anc-note">Write to <a href="mailto:contact@anaty.de?subject=ANATYcom%202.0%20Beta">contact@anaty.de</a> and tell us briefly about your production.</p>
-        </div>
-        <ul class="anc-points">
-          <li><strong>Early access</strong> to new features before anyone else</li>
-          <li><strong>A direct line</strong> to the developers behind ANATYcom</li>
-          <li><strong>Shape the product</strong> – your feedback goes straight into 2.0</li>
-          <li><strong>Made by broadcasters</strong> who use it on their own productions</li>
+  <section class="anc-join anc-cover" id="anc-join">
+    <div class="anc-wrap">
+      <div class="anc-join-art">
+        <img src="https://www.anatycom.com/wp-content/uploads/2025/08/Element-3.png" alt="" loading="lazy">
+      </div>
+      <div>
+        <h2>Join the open beta</h2>
+        <p class="anc-intro">From bedroom esports productions to TV studios – if communication matters on your shows, we want you on board.</p>
+        <ul class="anc-checks">
+          <li><svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="13" fill="#0053C1"/><path d="m7.5 13.5 3.7 3.7 7.3-8" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Early access to every new feature</span></li>
+          <li><svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="13" fill="#0053C1"/><path d="m7.5 13.5 3.7 3.7 7.3-8" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>A direct line to the developers behind ANATYcom</span></li>
+          <li><svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="13" fill="#0053C1"/><path d="m7.5 13.5 3.7 3.7 7.3-8" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Your feedback goes straight into 2.0</span></li>
+          <li><svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="13" fill="#0053C1"/><path d="m7.5 13.5 3.7 3.7 7.3-8" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Made by broadcasters, tested on real productions</span></li>
         </ul>
+        <a class="anc-btn anc-btn-light" href="mailto:contact@anaty.de?subject=ANATYcom%202.0%20Beta">Apply for the beta</a>
+        <p class="anc-mail">Or write to <a href="mailto:contact@anaty.de?subject=ANATYcom%202.0%20Beta">contact@anaty.de</a> and tell us briefly about your production.</p>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <footer class="anc-foot">
+  <footer class="anc-foot">
+    <div class="anc-wrap">
       <span>© 2026 ANATY GmbH</span>
+      <a href="https://www.anatycom.com/download/">Downloads</a>
       <a href="https://www.anaty.de">anaty.de</a>
       <a href="https://www.anatycom.com/imprint/">Imprint</a>
       <a href="https://www.anatycom.com/privacy-policy/">Privacy Policy</a>
-    </footer>
-  </div>
+    </div>
+  </footer>
 </div>
 <!-- WORDPRESS END -->
 </body>
